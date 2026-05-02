@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brothers Creation — Creative Graphic Design Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #FFB800;
+  --gold-dark: #cc9200;
+  --gold-light: #ffd060;
+  --black: #0a0a0a;
+  --black2: #111111;
+  --black3: #181818;
+  --black4: #222222;
+  --white: #ffffff;
+  --gray: #888888;
+  --gray2: #444444;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 6%;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,184,0,0.15);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--white); }
+
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--black);
+  padding: 9px 22px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 6% 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 50%, rgba(255,184,0,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(255,184,0,0.04) 0%, transparent 60%);
+}
+
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,184,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,184,0,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,184,0,0.1);
+  border: 1px solid rgba(255,184,0,0.3);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(1.4); }
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 10vw, 110px);
+  line-height: 0.9;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+
+.hero-title .gold { color: var(--gold); }
+.hero-title .outline {
+  -webkit-text-stroke: 2px var(--white);
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--gray);
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-desc {
+  font-size: 15px;
+  color: #aaa;
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 44px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--black);
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: 2px solid var(--gold);
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid rgba(255,255,255,0.2);
+  transition: all 0.3s;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-right {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: fadeLeft 1s 0.3s ease both;
+}
+
+.hero-logo-wrap {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  background: var(--black2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 60px rgba(255,184,0,0.15), inset 0 0 40px rgba(255,184,0,0.05);
+}
+
+.hero-logo-wrap::before {
+  content:'';
+  position:absolute;
+  inset:-8px;
+  border-radius:50%;
+  border:1px solid rgba(255,184,0,0.2);
+}
+.hero-logo-wrap::after {
+  content:'';
+  position:absolute;
+  inset:-16px;
+  border-radius:50%;
+  border:1px solid rgba(255,184,0,0.1);
+}
+
+.hero-logo-svg { width: 220px; height: 220px; }
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 28px;
+  animation: fadeUp 0.8s 0.5s ease both;
+}
+.stat { text-align: center; }
+.stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--gold); letter-spacing: 2px; }
+.stat-label { font-size: 10px; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeLeft {
+  from { opacity:0; transform:translate(40px,-50%); }
+  to { opacity:1; transform:translate(0,-50%); }
+}
+
+/* SECTION COMMON */
+section { padding: 100px 6%; }
+
+.section-label {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-left: 3px solid var(--gold);
+  padding-left: 12px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.section-title span { color: var(--gold); }
+
+.section-desc {
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 500px;
+  margin-bottom: 60px;
+}
+
+/* SERVICES */
+#services { background: var(--black2); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1px;
+  background: rgba(255,184,0,0.1);
+  border: 1px solid rgba(255,184,0,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.service-card {
+  background: var(--black2);
+  padding: 32px 28px;
+  position: relative;
+  transition: background 0.3s;
+  cursor: default;
+}
+
+.service-card:hover { background: var(--black3); }
+
+.service-card::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:2px;
+  background:var(--gold);
+  transform:scaleX(0);
+  transition:transform 0.3s;
+  transform-origin:left;
+}
+.service-card:hover::after { transform:scaleX(1); }
+
+.svc-ico {
+  width: 46px; height: 46px;
+  border-radius: 8px;
+  background: rgba(255,184,0,0.1);
+  border: 1px solid rgba(255,184,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.svc-ico svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.svc-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: var(--white);
+}
+
+.svc-tags {
+  font-size: 11px;
+  color: var(--gray);
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+.svc-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+/* PORTFOLIO */
+#portfolio { background: var(--black); }
+
+.portfolio-note {
+  background: rgba(255,184,0,0.05);
+  border: 1px solid rgba(255,184,0,0.15);
+  border-radius: 12px;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.portfolio-item {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--black3);
+  border: 1px solid var(--black4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: border-color 0.3s, transform 0.3s;
+  cursor: pointer;
+  padding: 20px;
+}
+.portfolio-item:hover { border-color: rgba(255,184,0,0.4); transform: translateY(-4px); }
+
+.portfolio-item svg { width: 36px; height: 36px; stroke: var(--gold-dark); fill: none; stroke-width: 1.5; stroke-linecap: round; }
+.portfolio-item span { font-size: 11px; color: var(--gray); letter-spacing: 1px; text-align: center; }
+
+.portfolio-cta-text {
+  font-size: 16px;
+  color: #aaa;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+.portfolio-cta-text strong { color: var(--gold); }
+
+/* WHY US */
+#why {
+  background: var(--black2);
+  border-top: 1px solid rgba(255,184,0,0.08);
+  border-bottom: 1px solid rgba(255,184,0,0.08);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+}
+
+.why-card {
+  text-align: center;
+  padding: 32px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--black4);
+  background: var(--black);
+  transition: border-color 0.3s;
+}
+.why-card:hover { border-color: rgba(255,184,0,0.3); }
+
+.why-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(255,184,0,0.1);
+  border: 1px solid rgba(255,184,0,0.25);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+.why-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; }
+
+.why-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--white);
+}
+.why-desc { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+/* CONTACT */
+#contact { background: var(--black); }
+
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contact-info { }
+
+.contact-phone {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 58px);
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  display: block;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.contact-phone:hover { color: var(--gold-light); }
+
+.contact-tagline {
+  font-size: 13px;
+  color: var(--gray);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.contact-links { display: flex; flex-direction: column; gap: 16px; }
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--black2);
+  border: 1px solid var(--black4);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--white);
+  font-size: 14px;
+  transition: border-color 0.3s, transform 0.2s;
+}
+.contact-link:hover { border-color: rgba(255,184,0,0.4); transform: translateX(4px); }
+.contact-link svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; flex-shrink: 0; }
+
+/* FORM */
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+.form-group label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--black2);
+  border: 1px solid var(--black4);
+  border-radius: 6px;
+  padding: 14px 16px;
+  color: var(--white);
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.3s;
+  resize: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: rgba(255,184,0,0.5); }
+
+.form-group select option { background: var(--black2); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-submit {
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  border-radius: 6px;
+  padding: 16px 32px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 8px;
+  font-family: 'Inter', sans-serif;
+}
+.form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+/* FOOTER */
+footer {
+  background: var(--black2);
+  border-top: 1px solid rgba(255,184,0,0.12);
+  padding: 40px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--gray);
+  letter-spacing: 1px;
+}
+
+.footer-links { display: flex; gap: 24px; }
+.footer-links a {
+  font-size: 11px;
+  color: var(--gray);
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+
+/* DIVIDER */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.2;
+  margin: 0;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav { padding: 14px 5%; }
+  .nav-links { display: none; }
+  .hero-right { display: none; }
+  .hero-content { max-width: 100%; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: repeat(2,1fr); }
+  footer { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">BROTHERS <span>CREATION</span></a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Available for new projects</div>
+    <h1 class="hero-title">
+      <span class="gold">BROTHERS</span><br>
+      <span class="outline">CREATION</span>
+    </h1>
+    <p class="hero-sub">Creative Graphic Design Services</p>
+    <p class="hero-desc">We bring your brand to life with stunning visual designs — from logos to social media posts, YouTube thumbnails, flyers, and more. Bold ideas. Delivered fast.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">View Services</a>
+      <a href="#contact" class="btn-secondary">Let's Talk →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Projects Done</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Happy Clients</div></div>
+      <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years Exp.</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-logo-wrap">
+      <svg class="hero-logo-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="110" cy="110" r="100" fill="none" stroke="#FFB800" stroke-width="2"/>
+        <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(255,184,0,0.2)" stroke-width="1"/>
+        <!-- Person illustration -->
+        <ellipse cx="110" cy="80" rx="28" ry="32" fill="none" stroke="#FFB800" stroke-width="1.5"/>
+        <path d="M82 80 Q80 95 78 108 Q90 118 110 120 Q130 118 142 108 Q140 95 138 80" fill="none" stroke="#FFB800" stroke-width="1.5"/>
+        <path d="M88 108 Q88 130 85 148 L110 152 L135 148 Q132 130 132 108" fill="none" stroke="#FFB800" stroke-width="1.4"/>
+        <path d="M85 148 Q80 155 78 165" stroke="#FFB800" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M135 148 Q140 155 142 165" stroke="#FFB800" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M78 108 Q68 112 65 120 Q64 130 68 134" fill="none" stroke="#FFB800" stroke-width="1.4"/>
+        <path d="M142 108 Q152 112 155 120 Q156 130 152 134" fill="none" stroke="#FFB800" stroke-width="1.4"/>
+        <!-- Hair -->
+        <path d="M84 72 Q86 58 110 54 Q134 58 136 72" fill="none" stroke="#FFB800" stroke-width="2" stroke-linecap="round"/>
+        <path d="M84 72 Q80 70 80 74" stroke="#FFB800" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Face details -->
+        <line x1="100" y1="78" x2="104" y2="78" stroke="#FFB800" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="116" y1="78" x2="120" y2="78" stroke="#FFB800" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M106 88 Q110 91 114 88" fill="none" stroke="#FFB800" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Shirt collar -->
+        <path d="M97 108 L105 116 L110 112 L115 116 L123 108" fill="none" stroke="#FFB800" stroke-width="1.3"/>
+        <!-- Brush strokes deco -->
+        <path d="M148 55 L162 48 L158 56 L168 52" fill="none" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+        <path d="M152 65 L164 60 L161 68" fill="none" stroke="#FFB800" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <!-- Text -->
+        <text x="110" y="186" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="18" fill="#FFB800" letter-spacing="4">BROTHERS</text>
+        <text x="110" y="202" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#ffffff" letter-spacing="5">CREATION</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">OUR SERVICES &<br><span>PRICES</span></h2>
+    <p class="section-desc">Professional, affordable graphic design tailored to your brand. Every project delivered with creativity and precision.</p>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"/></svg></div>
+      <div class="svc-name">Logo Design</div>
+      <div class="svc-tags">Unique · Professional · Memorable</div>
+      <div class="svc-price">RS. 2,000 – 10,000+</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10,9 16,12 10,15" fill="#FFB800" stroke="none"/></svg></div>
+      <div class="svc-name">YouTube Thumbnail</div>
+      <div class="svc-tags">Eye Catchy · Click Worthy · Creative</div>
+      <div class="svc-price">RS. 300 – 1,500</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+      <div class="svc-name">Social Media Post</div>
+      <div class="svc-tags">Engaging · Creative · On Brand</div>
+      <div class="svc-price">RS. 200 – 1,000</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+      <div class="svc-name">Book Cover Design</div>
+      <div class="svc-tags">Professional · Attractive · Unique</div>
+      <div class="svc-price">RS. 1,000 – 4,000</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <div class="svc-name">Leaflet / Flyer Design</div>
+      <div class="svc-tags">Promote · Inform · Impress</div>
+      <div class="svc-price">RS. 1,500 – 5,000</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <div class="svc-name">Letterhead Design</div>
+      <div class="svc-tags">Professional · Clean · Brand Focused</div>
+      <div class="svc-price">RS. 500 – 2,000</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="svc-name">CV Design</div>
+      <div class="svc-tags">Modern · Professional · Stand Out</div>
+      <div class="svc-price">RS. 500 – 2,500</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="reveal">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">WE DELIVER <span>RESULTS</span></h2>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8 14l-4 8h16l-4-8"/></svg></div>
+      <div class="why-title">High Quality</div>
+      <div class="why-desc">Every design is crafted with precision and attention to detail that sets your brand apart.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg></div>
+      <div class="why-title">Creative & Unique</div>
+      <div class="why-desc">Original ideas that reflect your brand's identity. No templates, no copy-paste work.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <div class="why-title">Fast Delivery</div>
+      <div class="why-desc">We respect your time. Projects delivered on schedule without compromising quality.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div class="why-title">Affordable Prices</div>
+      <div class="why-desc">Premium quality design services at prices that fit any budget. Great value guaranteed.</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="reveal">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-title">PORTFOLIO &<br><span>SAMPLES</span></h2>
+  </div>
+
+  <div class="portfolio-note reveal">
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"/></svg>
+        <span>Logo Designs</span>
+      </div>
+      <div class="portfolio-item">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10,9 16,12 10,15" fill="#FFB800" stroke="none"/></svg>
+        <span>Thumbnails</span>
+      </div>
+      <div class="portfolio-item">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        <span>Social Media</span>
+      </div>
+      <div class="portfolio-item">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Flyers</span>
+      </div>
+      <div class="portfolio-item">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Book Covers</span>
+      </div>
+      <div class="portfolio-item">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>CV Designs</span>
+      </div>
+    </div>
+    <p class="portfolio-cta-text">Want to see our latest work? Contact us on <strong>WhatsApp</strong> and we'll send you our full portfolio!</p>
+    <a href="https://wa.me/94703798424" class="btn-primary">View Portfolio on WhatsApp →</a>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">LET'S CREATE<br><span>SOMETHING GREAT</span></h2>
+  </div>
+
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <a href="tel:+94703798424" class="contact-phone">070 379 8424</a>
+      <p class="contact-tagline">Let's bring your ideas to life</p>
+      <div class="contact-links">
+        <a href="https://wa.me/94703798424" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp Us — 070 379 8424
+        </a>
+        <a href="tel:+94703798424" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.54-.54a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Us — 070 379 8424
+        </a>
+        <a href="https://facebook.com" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          Brothers Creation — Facebook Page
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Kasun Perera">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="07X XXX XXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Logo Design</option>
+          <option>YouTube Thumbnail</option>
+          <option>Social Media Post</option>
+          <option>Book Cover Design</option>
+          <option>Leaflet / Flyer Design</option>
+          <option>Letterhead Design</option>
+          <option>CV Design</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Project Details</label>
+        <textarea rows="5" placeholder="Tell us about your project idea, budget, and deadline..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">BROTHERS CREATION</a>
+  <p class="footer-copy">© 2025 Brothers Creation. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// Form submit
+function handleSubmit() {
+  const name = document.querySelector('input[placeholder="Kasun Perera"]').value;
+  const service = document.querySelector('select').value;
+  if (!name || !service) {
+    alert('Please fill in your name and select a service.');
+    return;
+  }
+  const msg = `Hello Brothers Creation! My name is ${name}. I am interested in: ${service}.`;
+  window.open('https://wa.me/94703798424?text=' + encodeURIComponent(msg), '_blank');
+}
+</script>
+</body>
+</html>
